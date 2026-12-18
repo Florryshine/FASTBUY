@@ -32,7 +32,7 @@ begin
   v_subtotal:=v_subtotal+(v_product.price_kobo*v_qty);
  end loop;
  if v_subtotal<>(p_order->>'subtotal_kobo')::bigint then raise exception 'PRICE_CHANGED';end if;
- v_fee:=(p_order->>'delivery_fee_kobo')::bigint;v_total:=v_subtotal+v_fee;if v_total<10000 then raise exception 'MINIMUM_ORDER_NOT_MET';end if;v_number:=p_order->>'order_number';
+ v_fee:=(p_order->>'delivery_fee_kobo')::bigint;if v_fee<0 then raise exception 'INVALID_DELIVERY_FEE';end if;v_total:=v_subtotal+v_fee;v_number:=p_order->>'order_number';
  insert into public.orders(order_number,customer_id,email,phone,delivery_name,delivery_address,delivery_city,delivery_state,delivery_notes,subtotal_kobo,delivery_fee_kobo,total_kobo,payment_reference,delivery_zone_id,currency,payment_status,order_status,expires_at)
  values(v_number,nullif(p_order->>'customer_id','')::uuid,p_order->>'email',p_order->>'phone',p_order->>'delivery_name',p_order->>'delivery_address',p_order->>'delivery_city',p_order->>'delivery_state',p_order->>'delivery_notes',v_subtotal,v_fee,v_total,p_order->>'payment_reference',nullif(p_order->>'delivery_zone_id','')::uuid,'NGN','pending','pending',now()+interval '30 minutes') returning id into v_order_id;
  for v_line in select value from jsonb_array_elements(p_items) loop

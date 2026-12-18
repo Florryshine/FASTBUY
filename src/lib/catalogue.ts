@@ -1,6 +1,7 @@
 import {createServerSupabaseClient} from "@/lib/supabase/server";
 export type Product={id:string;slug:string;name:string;category:string;price:number;unit:string;image:string;description:string;stock_quantity?:number;sku?:string};
 export const categories=[["Fresh Food","🥬"],["Food Cupboard","🍚"],["Meat & Seafood","🍗"],["Drinks","🥤"],["Dairy & Eggs","🥛"],["Snacks","🍪"],["Personal Care","🧴"],["Home Care","🧹"]];
+export const isDemoCatalog=!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const demo:Product[]=[
 {id:"00000000-0000-4000-8000-000000000001",slug:"rice",name:"Golden Penny Parboiled Rice 5kg",category:"Food Cupboard",price:12800,unit:"5kg bag",image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=85",description:"Quality parboiled rice for everyday family meals."},
 {id:"00000000-0000-4000-8000-000000000002",slug:"tomatoes",name:"Fresh Red Tomatoes",category:"Fresh Food",price:2500,unit:"1 basket",image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=800&q=85",description:"Fresh, ripe tomatoes selected for your kitchen."},
@@ -12,5 +13,5 @@ const demo:Product[]=[
 {id:"00000000-0000-4000-8000-000000000008",slug:"oil",name:"Pure Vegetable Oil",category:"Food Cupboard",price:7600,unit:"2 litres",image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=85",description:"A versatile cooking essential."}];
 export const money=(n:number)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(n);
 function mapProduct(r:any):Product{return{id:r.id,slug:r.slug,name:r.name,category:r.categories?.name??"General",price:Math.round(Number(r.price_kobo)/100),unit:r.unit??"each",image:r.image_url??"",description:r.description??"",stock_quantity:r.stock_quantity,sku:r.sku};}
-export async function getProducts():Promise<Product[]>{if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)return demo;const s=await createServerSupabaseClient(),{data,error}=await s.from("products").select("*,categories(name)").eq("active",true).order("featured",{ascending:false}).order("name");if(error)throw new Error("Could not load the FASTBUY product catalogue: "+error.message);return(data??[]).map(mapProduct);}
+export async function getProducts():Promise<Product[]>{if(isDemoCatalog)return demo;const s=await createServerSupabaseClient(),{data,error}=await s.from("products").select("*,categories(name)").eq("active",true).order("featured",{ascending:false}).order("name");if(error)throw new Error("Could not load the FASTBUY product catalogue: "+error.message);return(data??[]).map(mapProduct);}
 export async function getProductBySlug(slug:string){return(await getProducts()).find(p=>p.slug===slug);}
