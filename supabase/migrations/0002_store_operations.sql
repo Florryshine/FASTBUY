@@ -9,6 +9,8 @@ alter table public.orders add constraint orders_payment_status_check check(payme
 alter table public.orders add constraint orders_order_status_check check(order_status in ('pending','processing','ready','dispatched','delivered','cancelled')) not valid;
 create table if not exists public.delivery_zones(id uuid primary key default gen_random_uuid(),state text not null,city text not null,fee_kobo bigint not null default 0 check(fee_kobo>=0),minimum_order_kobo bigint not null default 0 check(minimum_order_kobo>=0),active boolean not null default true,created_at timestamptz not null default now(),unique(state,city));
 create table if not exists public.contact_messages(id uuid primary key default gen_random_uuid(),name text not null,email text not null,phone text,message text not null,created_at timestamptz not null default now());
+alter table public.contact_messages add column if not exists status text not null default 'new';
+alter table public.contact_messages add column if not exists updated_at timestamptz not null default now();
 create table if not exists public.payment_events(id uuid primary key default gen_random_uuid(),reference text not null,event_type text not null,payload jsonb not null default '{}'::jsonb,created_at timestamptz not null default now(),unique(reference,event_type));
 alter table public.delivery_zones enable row level security;alter table public.contact_messages enable row level security;alter table public.payment_events enable row level security;
 drop policy if exists "Public reads active delivery zones" on public.delivery_zones;
