@@ -1,52 +1,39 @@
-# FASTBUY — Page and Content Setup
+# FASTBUY — Route and content setup
 
-## Required WordPress pages
+FASTBUY is a standalone Next.js application. There is no WordPress page builder and no WooCommerce setup step.
 
-| Page | Suggested slug | Purpose |
-|---|---|---|
-| Home | / | Storefront landing page |
-| About FASTBUY | /about-fastbuy/ | Corporate profile and history |
-| Vision, Mission & Goals | /vision-mission-goals/ | Corporate direction and values |
-| Businesses & Services | /businesses-services/ | Business divisions and services |
-| Contact Us | /contact/ | Contact details, form and location |
-| Shop | /shop/ | WooCommerce catalogue |
-| Cart | /cart/ | WooCommerce cart |
-| Checkout | /checkout/ | WooCommerce checkout |
-| My Account | /my-account/ | Login, registration and orders |
-| Privacy Policy | /privacy-policy/ | Privacy notice |
-| Terms & Conditions | /terms/ | Terms approved by FASTBUY |
+## Customer routes
+- / — homepage and merchandising
+- /shop — all products, category filters and search
+- /product/[slug] — product details
+- /cart — persistent browser basket
+- /checkout — delivery details and payment handoff (not live until backend integration)
+- /account — customer authentication and order history (Supabase integration pending)
+- /about and /contact — corporate information
 
-WooCommerce can create its Shop, Cart, Checkout and My Account pages during setup. Assign those system pages in WooCommerce settings; do not create duplicate endpoints.
+## Store administration (to implement)
+A protected admin area must manage categories, product details, images, prices, stock, featured products, orders, delivery zones and homepage content. Access must be enforced server-side using trusted roles; hiding an admin link is not authorization.
 
-## Homepage features
-
-The custom front page includes brand header, product search, hero and shop CTA, shopping benefits, live product categories, popular products and a store CTA. Product sections populate from WooCommerce after products and categories are added.
-
-## Content required from FASTBUY
-
+## Required business content
 - Approved logo and brand assets
 - Company profile, history, vision, mission, goals and values
-- Business divisions and service descriptions
 - Official phone, email, WhatsApp and address
-- Product catalogue with SKU, category, price, stock, description and images
+- Product catalogue with SKU, category, price, stock, unit, description and images
 - Delivery areas, charges, minimum order and fulfilment policy
 - Returns, refunds and unavailable-product policy
-- Payment merchant account (credentials entered only in WordPress admin)
+- Payment merchant account (credentials entered only in server environment)
 - Social links and analytics property access
 
-## Launch checklist
+## Launch requirements
+- Configure Supabase project, schema and Auth providers
+- Connect product catalogue and product image storage
+- Implement customer sign-in and protected admin
+- Implement trusted order creation and inventory reservation
+- Configure delivery pricing and serviceable locations
+- Integrate Paystack initialization and server-side verification
+- Configure transactional email and optional WhatsApp updates
+- Test payment success, failure, cancellation and duplicate callbacks
+- Test stock reduction, order status, mobile layouts, accessibility and backups
+- Configure privacy, terms, HTTPS, analytics and Search Console
 
-- [ ] Install and activate WooCommerce
-- [ ] Set currency to NGN and confirm tax settings
-- [ ] Set static homepage to Home
-- [ ] Create corporate pages and add approved copy
-- [ ] Assign WooCommerce system pages
-- [ ] Configure products and categories
-- [ ] Configure payment gateway in test mode
-- [ ] Configure delivery zones and fees
-- [ ] Configure transactional email
-- [ ] Test guest and registered checkout
-- [ ] Test payment success, failure and cancellation
-- [ ] Test stock reduction and order status
-- [ ] Test mobile layouts and accessibility
-- [ ] Configure privacy, terms, backups, HTTPS and analytics
+Do not accept real orders or payments until the server-side transaction lifecycle is implemented and tested.
