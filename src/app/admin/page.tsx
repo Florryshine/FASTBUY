@@ -1,0 +1,2 @@
+import {requireAdmin} from "@/lib/auth";import {AdminConsole} from "@/components/admin-console";export const dynamic="force-dynamic";
+export default async function AdminPage(){const {profile}=await requireAdmin();return <main className="wrap page"><small className="eyebrow">STORE OPERATIONS</small><h1>FASTBUY Admin</h1><p>Signed in as {profile.full_name||"Store administrator"}. Manage products, inventory and customer orders.</p><AdminConsole/></main>}

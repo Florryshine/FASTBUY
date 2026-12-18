@@ -1,15 +1,19 @@
 # FASTBUY product requirements
 
-Single-vendor Nigerian online supermarket. FASTBUY owns the catalogue, prices, inventory and fulfilment. Third-party seller onboarding is not part of release one.
+FASTBUY is a single-vendor Nigerian online supermarket. FASTBUY manages the catalogue, pricing, inventory, fulfilment and customer support. Third-party seller onboarding is not part of this release.
 
-## Customer pages
-Home, shop/all products, department/category listing, search, product detail, cart, checkout, account/login/register, order confirmation, order history/tracking, About, Vision/Mission/Goals, Businesses/Services and Contact.
+## Customer experience
+
+Home, search, department/category browsing, product detail, persistent basket, delivery checkout, Paystack payment, account registration/login, order history, guest order tracking, About, Vision/Mission/Goals, Businesses/Services, Contact, Privacy and Terms.
 
 ## Store operations
-Product and category management, image uploads, pricing, inventory, featured products, order processing, customer records, delivery areas/fees, payment status, coupons, homepage merchandising and basic sales reporting.
+
+Protected admin, product/category management, image uploads, pricing, inventory, featured products, order processing, delivery zones and fees, customer/order support and basic operational visibility.
 
 ## External dependencies
-Supabase for database/auth/storage; Paystack for online payment; transactional email and optional WhatsApp notifications. All secrets remain server-side.
 
-## Decisions to confirm before launch
-Official catalogue and product imagery, stock/fulfilment policy, delivery coverage and fees, minimum order, returns/refunds/substitution policy, business contacts, payment modes and support hours.
+A dedicated Supabase project for database/Auth/Storage; Paystack merchant account; deployment environment; external scheduled caller for pending order cleanup. Transactional email and WhatsApp notifications remain optional follow-on integrations.
+
+## Decisions/content required before production
+
+Official product catalogue, stock accuracy, delivery coverage and pricing, minimum order, fulfilment and substitution policy, returns/refunds, contact details, approved brand assets and final legal copy.

@@ -1,39 +1,43 @@
-# FASTBUY — Route and content setup
+# FASTBUY — Content and setup
 
-FASTBUY is a standalone Next.js application. There is no WordPress page builder and no WooCommerce setup step.
+FASTBUY is a standalone Next.js website. There is no WordPress page builder or WooCommerce setup.
 
-## Customer routes
-- / — homepage and merchandising
-- /shop — all products, category filters and search
-- /product/[slug] — product details
-- /cart — persistent browser basket
-- /checkout — delivery details and payment handoff (not live until backend integration)
-- /account — customer authentication and order history (Supabase integration pending)
-- /about and /contact — corporate information
+## Pages
 
-## Store administration (to implement)
-A protected admin area must manage categories, product details, images, prices, stock, featured products, orders, delivery zones and homepage content. Access must be enforced server-side using trusted roles; hiding an admin link is not authorization.
+- Home, Shop, product details, Cart and Checkout
+- Customer account and order history
+- Guest order tracking
+- About FASTBUY
+- Vision, Mission & Goals
+- Businesses & Services
+- Contact
+- Privacy Policy and Terms & Conditions (draft copy; approval required)
+- Protected store admin
 
-## Required business content
+## Required content from FASTBUY
+
 - Approved logo and brand assets
-- Company profile, history, vision, mission, goals and values
-- Official phone, email, WhatsApp and address
-- Product catalogue with SKU, category, price, stock, unit, description and images
-- Delivery areas, charges, minimum order and fulfilment policy
-- Returns, refunds and unavailable-product policy
-- Payment merchant account (credentials entered only in server environment)
-- Social links and analytics property access
+- Company profile/history and approved vision, mission and goals
+- Official phone, email, WhatsApp and physical address
+- Full product catalogue: SKU, name, category, price, unit, stock, description and image
+- Delivery cities/states, fees, minimum order and fulfilment hours
+- Returns, refunds, cancellations and unavailable-item policy
+- Customer support hours and contact channels
+- Paystack merchant account and production credentials
 
-## Launch requirements
-- Configure Supabase project, schema and Auth providers
-- Connect product catalogue and product image storage
-- Implement customer sign-in and protected admin
-- Implement trusted order creation and inventory reservation
-- Configure delivery pricing and serviceable locations
-- Integrate Paystack initialization and server-side verification
-- Configure transactional email and optional WhatsApp updates
-- Test payment success, failure, cancellation and duplicate callbacks
-- Test stock reduction, order status, mobile layouts, accessibility and backups
-- Configure privacy, terms, HTTPS, analytics and Search Console
+## Admin configuration
 
-Do not accept real orders or payments until the server-side transaction lifecycle is implemented and tested.
+The owner creates an account at /account and manually grants that account role=admin in the FASTBUY Supabase project. The admin console can create products/categories, upload product images, set stock and manage orders/delivery zones.
+
+Checkout only accepts locations configured in Delivery Zones. Product prices and stock are read from the database at checkout; client-side cart values are never trusted.
+
+## Launch checks
+
+- Apply both Supabase migrations.
+- Set environment variables on local and production deployment.
+- Create first admin and delivery zones.
+- Replace sample products with verified catalogue and real images.
+- Configure Paystack test mode and webhook URL.
+- Configure external order-expiry scheduler.
+- Test signup, sign-in, admin authorization, guest and customer order flows, payment success/failure/late payment, stock restoration, mobile usability and backups.
+- Obtain management/legal approval for corporate and legal copy.
