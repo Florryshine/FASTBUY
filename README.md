@@ -51,7 +51,7 @@ Do not use the Shiney Brain Academy Supabase project for FASTBUY. Provision a se
 3. Run: `update public.profiles set role='admin' where id='<AUTH_USER_UUID>';`
 4. Sign in and open `/admin`.
 
-The signup trigger creates a customer profile automatically. Users cannot set their own role.
+The signup trigger creates a customer profile automatically. Users cannot set their own role. In Supabase Auth settings, set the Site URL to your live website and add the local and production account URLs to the allowed redirect URLs. Keep email confirmation enabled for production.
 
 ## Store setup before accepting orders
 
