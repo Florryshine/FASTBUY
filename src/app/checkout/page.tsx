@@ -1,0 +1,2 @@
+import Link from "next/link";import {CheckoutForm} from "@/components/checkout-form";
+export default function Checkout(){return <main className="wrap page"><small className="eyebrow">SECURE CHECKOUT</small><h1>Complete your order</h1><p>Enter your delivery details. FASTBUY will confirm service availability and calculate delivery before payment.</p><CheckoutForm/><p className="muted">Payments are processed securely by Paystack. FASTBUY does not store your card details.</p><Link href="/cart">← Back to basket</Link></main>}

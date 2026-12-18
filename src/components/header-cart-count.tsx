@@ -1,0 +1,1 @@
+"use client";import {useCart} from "./cart-provider";export function HeaderCartCount(){const {count}=useCart();return <b className="cart-count">{count}</b>}
