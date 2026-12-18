@@ -1,0 +1,1 @@
+<?php if (!defined('ABSPATH')) { exit; } get_header(); ?><div class="fb-container fb-page" style="text-align:center"><span class="fb-eyebrow">404</span><h1>We could not find that page.</h1><p class="fb-muted">The page may have moved or the link may be incorrect.</p><a class="fb-button" href="<?php echo esc_url(home_url('/')); ?>">Back to FASTBUY</a></div><?php get_footer(); ?>
