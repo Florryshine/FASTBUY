@@ -1,30 +1,11 @@
-# WordPress runtime and local configuration
-wp-config.php
+node_modules/
+.next/
+out/
+dist/
+coverage/
 .env
 .env.*
 !.env.example
-.htaccess
-.user.ini
-
-# WordPress core and runtime content (not part of the custom theme source)
-wp-admin/
-wp-includes/
-wp-content/uploads/
-wp-content/cache/
-wp-content/upgrade/
-wp-content/backup*
-wp-content/ai1wm-backups/
-
-# Dependencies and build output
-node_modules/
-vendor/
-dist/
-build/
-coverage/
-
-# Local tooling and operating system files
+.vercel
 .DS_Store
-Thumbs.db
 *.log
-.idea/
-.vscode/

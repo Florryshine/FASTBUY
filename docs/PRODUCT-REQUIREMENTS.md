@@ -1,82 +1,15 @@
-# FASTBUY — Product Requirements
+# FASTBUY product requirements
 
-## Product summary
+Single-vendor Nigerian online supermarket. FASTBUY owns the catalogue, prices, inventory and fulfilment. Third-party seller onboarding is not part of release one.
 
-A responsive Nigerian online supermarket for FASTBUY SUPERMARKET LIMITED. Customers browse FASTBUY's catalogue, build a basket, submit an order and receive clear order updates.
+## Customer pages
+Home, shop/all products, department/category listing, search, product detail, cart, checkout, account/login/register, order confirmation, order history/tracking, About, Vision/Mission/Goals, Businesses/Services and Contact.
 
-## Brand
+## Store operations
+Product and category management, image uploads, pricing, inventory, featured products, order processing, customer records, delivery areas/fees, payment status, coupons, homepage merchandising and basic sales reporting.
 
-- Name: FASTBUY
-- Tagline: SHOP SMART. LIVE BETTER.
-- Supporting line: Your Everyday Shopping Partner.
-- Navy: #0A192F
-- Orange: #FF9F1C
-- White: #FFFFFF
-- Visual rule: white is the dominant surface; navy provides structure; orange is a restrained accent.
+## External dependencies
+Supabase for database/auth/storage; Paystack for online payment; transactional email and optional WhatsApp notifications. All secrets remain server-side.
 
-## Release 1 — customer experience
-
-1. Home
-2. Shop / all products
-3. Product category archives
-4. Product details
-5. Search results
-6. Cart
-7. Checkout
-8. Customer account, login and registration
-9. Order confirmation and order details
-10. Order tracking/status
-11. About FASTBUY
-12. Vision, mission and goals
-13. Businesses and services
-14. Contact
-
-The five corporate pages in the client brief (Home, About, Vision/Mission/Goals, Businesses/Services and Contact) remain included. E-commerce routes are additional functional pages.
-
-## Release 1 — store operations
-
-- Product and category management
-- Product images, descriptions, prices and stock status
-- Order management and status updates
-- Customer records and order history
-- Coupons and featured products
-- Delivery zones, methods and fees
-- Payment status visibility
-- Basic sales and order reporting
-- Editable homepage banners and corporate content
-
-## Non-functional requirements
-
-- Mobile-first and responsive
-- Accessible navigation, forms, labels and controls
-- Good performance and optimized imagery
-- Search-engine-friendly page structure and metadata
-- HTTPS on production
-- Secure admin accounts and least-privilege staff roles
-- Backups and documented restore process
-- No secrets or customer information in Git
-
-## Explicitly out of initial scope
-
-- Multi-vendor seller onboarding
-- Native Android/iOS applications
-- Automated fleet/driver dispatch
-- Branch-specific inventory
-- Advanced loyalty wallet
-- Supplier marketplace integrations
-
-These can be added after the first release once operational needs are confirmed.
-
-## Open business decisions
-
-Do not hard-code assumptions for these items:
-
-- Stock-owned, supplier-sourced or hybrid fulfilment
-- Delivery handled by FASTBUY, third parties or both
-- Delivery coverage and serviceable postcodes/areas
-- Online payment, transfer and/or pay-on-delivery rules
-- Payment provider and merchant-account readiness
-- Product catalogue source, quantity and who uploads it
-- Returns, refunds, substitutions and unavailable-item policy
-- Delivery pricing and minimum order rules
-- Customer support contacts and operating hours
+## Decisions to confirm before launch
+Official catalogue and product imagery, stock/fulfilment policy, delivery coverage and fees, minimum order, returns/refunds/substitution policy, business contacts, payment modes and support hours.

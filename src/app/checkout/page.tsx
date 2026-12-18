@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Checkout(){return <main className="wrap page"><small className="eyebrow">SECURE CHECKOUT</small><h1>Checkout</h1><p>Order creation, delivery calculation and Paystack payment initialization must be connected server-side before live orders can be placed.</p><Link className="btn" href="/shop">Continue shopping</Link></main>}

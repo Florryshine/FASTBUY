@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Account(){return <main className="wrap page"><small className="eyebrow">CUSTOMER ACCOUNT</small><h1>Your FASTBUY account</h1><p>Registration, secure sign-in, saved addresses and order history will be enabled with Supabase Auth.</p><Link className="btn" href="/shop">Continue shopping</Link></main>}

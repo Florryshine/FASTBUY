@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Cart(){return <main className="wrap page"><small className="eyebrow">YOUR BASKET</small><h1>Shopping cart</h1><p>Persistent basket and quantity controls are the next integration task.</p><Link className="btn" href="/shop">Continue shopping →</Link></main>}

@@ -1,6 +1,0 @@
-<?php if (!defined('ABSPATH')) { exit; } ?></main><footer class="fb-footer"><div class="fb-container"><div class="fb-footer-grid">
-<div><a class="fb-logo" href="<?php echo esc_url(home_url('/')); ?>">FAST<span>BUY</span></a><p><?php esc_html_e('Shop Smart. Live Better. Your Everyday Shopping Partner.','fastbuy'); ?></p></div>
-<div><h4><?php esc_html_e('Explore','fastbuy'); ?></h4><p><a href="<?php echo esc_url(home_url('/shop/')); ?>">Shop All</a></p><p><a href="<?php echo esc_url(home_url('/about-fastbuy/')); ?>">About FASTBUY</a></p></div>
-<div><h4><?php esc_html_e('Customer Care','fastbuy'); ?></h4><p><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact Us</a></p><p><a href="<?php echo esc_url(home_url('/my-account/')); ?>">My Account</a></p></div>
-<div><h4><?php esc_html_e('Information','fastbuy'); ?></h4><p><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a></p><p><a href="<?php echo esc_url(home_url('/terms/')); ?>">Terms & Conditions</a></p></div></div>
-<div class="fb-footer-bottom">© <?php echo esc_html(wp_date('Y')); ?> FASTBUY SUPERMARKET LIMITED. <?php esc_html_e('All rights reserved.','fastbuy'); ?></div></div></footer><?php wp_footer(); ?></body></html>

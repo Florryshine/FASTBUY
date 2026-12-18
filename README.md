@@ -1,54 +1,20 @@
 # FASTBUY
 
-**Shop Smart. Live Better.**  
-Your Everyday Shopping Partner.
+**SHOP SMART. LIVE BETTER.** Your Everyday Shopping Partner.
 
-FASTBUY is a Nigerian online supermarket project for FASTBUY SUPERMARKET LIMITED.
+FASTBUY is a standalone single-vendor e-commerce application for FASTBUY SUPERMARKET LIMITED. It does not use WordPress or WooCommerce.
 
-## Product direction
+## Stack
+Next.js App Router, React, TypeScript and Supabase PostgreSQL/Auth/Storage. Paystack will be integrated through trusted server routes; secret keys must never be exposed to the browser.
 
-Build a modern, mobile-first, single-vendor online supermarket inspired by the shopping clarity and product-discovery patterns of Supermart.ng, with an original FASTBUY identity.
+## Local development
+1. Install Node.js 20.9+.
+2. Run npm install.
+3. Copy .env.example to .env.local and configure Supabase when provisioned.
+4. Run npm run dev.
 
-- Brand navy: `#0A192F`
-- Brand orange: `#FF9F1C`
-- White: `#FFFFFF` (dominant interface colour)
-- Domain target: `www.fastbuy.ng`
+## Design direction
+Jumia informs navigation and product discovery; Konga informs structured shopping; Supermart informs grocery department depth and household restocking. FASTBUY keeps its own white-first identity, navy #0A192F and orange #FF9F1C.
 
-## Initial technical direction
-
-- WordPress for content management
-- WooCommerce for products, cart, checkout and order management
-- A custom FASTBUY storefront theme for the brand-specific shopping experience
-- A supported Nigerian payment gateway, selected after merchant-account and business requirements are confirmed
-
-## Initial scope
-
-- Responsive storefront and corporate pages
-- Product catalogue, categories, search and product details
-- Shopping cart and checkout
-- Customer accounts and order history
-- Store administration and inventory management
-- Delivery zones, fees and fulfilment settings
-- Payment integration and order notifications
-- SEO foundations, analytics readiness and launch handover
-
-## Important project decisions
-
-The first release is a **single-vendor store**. FASTBUY manages its own catalogue and fulfils customer orders. Multi-vendor marketplace functionality, mobile apps, branch-specific stock and advanced loyalty features are outside the initial release unless separately approved.
-
-Business rules that still require client confirmation (fulfilment model, delivery coverage, payment methods, catalogue source and delivery operations) must be treated as configurable decisions, not assumptions.
-
-## Repository structure
-
-- `docs/` — requirements, architecture, decisions and delivery notes
-- `theme/fastbuy-storefront/` — custom WordPress theme
-- `assets/` — brand and design assets
-- `tests/` — automated checks and test fixtures
-
-## Security
-
-Never commit credentials, payment secrets, customer data, production database exports or private configuration. Use environment-specific configuration and keep secrets outside version control.
-
-## Status
-
-Project foundation. Implementation begins after requirements and hosting/deployment constraints are confirmed.
+## Current status
+This commit replaces the WordPress theme with a standalone Next.js storefront foundation: homepage, department browsing, product detail routes, corporate pages and initial database schema. The displayed product catalogue is demonstration data. Persistent cart, Supabase data/auth/admin operations, server-side order creation, delivery pricing, Paystack initialization and verification, notifications and production tests are not complete. Do not accept live orders or payments yet.

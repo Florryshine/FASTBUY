@@ -1,0 +1,1 @@
+export default function Contact(){return <main className="wrap page"><small className="eyebrow">WE ARE HERE TO HELP</small><h1>Let's talk.</h1><p>Official contact details and enquiry delivery will be added when FASTBUY supplies its approved business information.</p></main>}
