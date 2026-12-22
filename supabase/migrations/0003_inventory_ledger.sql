@@ -48,7 +48,7 @@ create or replace function public.record_paid_order_inventory() returns trigger
 language plpgsql security definer set search_path=public,pg_temp as $$
 declare v_item public.order_items%rowtype;
 begin
- if new.payment_status='paid' and old.payment_status is distinct from 'paid' then
+ if new.payment_status='paid' and old.payment_status is distinct from 'paid' and new.order_status<>'cancelled' then
   for v_item in select * from public.order_items where order_id=new.id loop
    insert into public.inventory_movements(product_id,movement_type,quantity,unit_cost_kobo,unit_price_kobo,order_id,order_item_id,note)
    values(v_item.product_id,'sale',v_item.quantity,v_item.unit_cost_kobo,v_item.unit_price_kobo,new.id,v_item.id,'Paid order '||new.order_number)
@@ -69,7 +69,7 @@ begin
  if p_unit_cost_kobo is null or p_unit_cost_kobo<0 then raise exception 'Invalid unit cost'; end if;
  update public.products set
   stock_quantity=stock_quantity+p_quantity,
-  cost_price_kobo=p_unit_cost_kobo,
+  cost_price_kobo=case when stock_quantity+p_quantity=0 then p_unit_cost_kobo else ((stock_quantity*cost_price_kobo)+(p_quantity*p_unit_cost_kobo))/(stock_quantity+p_quantity) end,
   updated_at=now()
  where id=p_product_id;
  if not found then raise exception 'Product not found'; end if;
