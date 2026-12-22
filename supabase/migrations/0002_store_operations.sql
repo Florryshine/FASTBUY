@@ -11,11 +11,19 @@ create table if not exists public.delivery_zones(id uuid primary key default gen
 create table if not exists public.contact_messages(id uuid primary key default gen_random_uuid(),name text not null,email text not null,phone text,message text not null,created_at timestamptz not null default now());
 alter table public.contact_messages add column if not exists status text not null default 'new';
 alter table public.contact_messages add column if not exists updated_at timestamptz not null default now();
-alter table public.contact_messages drop constraint if exists contact_messages_status_check;\nalter table public.contact_messages add constraint contact_messages_status_check check(status in ('new','in_progress','resolved')) not valid;\ncreate index if not exists contact_messages_created_at_idx on public.contact_messages(created_at desc);\ncreate table if not exists public.payment_events(id uuid primary key default gen_random_uuid(),reference text not null,event_type text not null,payload jsonb not null default '{}'::jsonb,created_at timestamptz not null default now(),unique(reference,event_type));
+alter table public.contact_messages drop constraint if exists contact_messages_status_check;
+alter table public.contact_messages add constraint contact_messages_status_check check(status in ('new','in_progress','resolved')) not valid;
+create index if not exists contact_messages_created_at_idx on public.contact_messages(created_at desc);
+create table if not exists public.payment_events(id uuid primary key default gen_random_uuid(),reference text not null,event_type text not null,payload jsonb not null default '{}'::jsonb,created_at timestamptz not null default now(),unique(reference,event_type));
 alter table public.delivery_zones enable row level security;alter table public.contact_messages enable row level security;alter table public.payment_events enable row level security;
 drop policy if exists "Public reads active delivery zones" on public.delivery_zones;
 create policy "Public reads active delivery zones" on public.delivery_zones for select using(active=true);
-create index if not exists orders_pending_expiry_idx on public.orders(payment_status,order_status,expires_at);\ninsert into public.categories(name,slug,sort_order) values ('Fresh Food','fresh-food',1),('Food Cupboard','food-cupboard',2),('Meat & Seafood','meat-seafood',3),('Drinks','drinks',4),('Dairy & Eggs','dairy-eggs',5),('Snacks','snacks',6),('Personal Care','personal-care',7),('Home Care','home-care',8) on conflict(slug) do nothing;\n-- Prevent customers from promoting themselves by updating profiles.role through the public API.\nrevoke update on public.profiles from public,anon,authenticated;\ngrant update(full_name,phone) on public.profiles to authenticated;\ncreate or replace function public.handle_new_fastbuy_user() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
+create index if not exists orders_pending_expiry_idx on public.orders(payment_status,order_status,expires_at);
+insert into public.categories(name,slug,sort_order) values ('Fresh Food','fresh-food',1),('Food Cupboard','food-cupboard',2),('Meat & Seafood','meat-seafood',3),('Drinks','drinks',4),('Dairy & Eggs','dairy-eggs',5),('Snacks','snacks',6),('Personal Care','personal-care',7),('Home Care','home-care',8) on conflict(slug) do nothing;
+-- Prevent customers from promoting themselves by updating profiles.role through the public API.
+revoke update on public.profiles from public,anon,authenticated;
+grant update(full_name,phone) on public.profiles to authenticated;
+create or replace function public.handle_new_fastbuy_user() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
 begin insert into public.profiles(id,full_name,role) values(new.id,coalesce(new.raw_user_meta_data->>'full_name',''),'customer') on conflict(id) do nothing;return new;end;$$;
 drop trigger if exists on_fastbuy_auth_user_created on auth.users;
 create trigger on_fastbuy_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_fastbuy_user();
