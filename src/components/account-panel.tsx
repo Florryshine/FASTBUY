@@ -39,7 +39,7 @@ export function AccountPanel() {
         : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
       if (result.error) throw result.error;
       setMessage(mode === "signup" ? "Check your email to confirm your account." : "Signed in successfully.");
-      if (result.data.session) setUser(result.data.user);
+      if (result.data.session) { setUser(result.data.user); const next = new URLSearchParams(window.location.search).get("next"); if (next === "/checkout") window.location.assign("/checkout"); }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Authentication failed.");
     }
