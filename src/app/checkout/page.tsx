@@ -1,2 +1,3 @@
 import Link from "next/link";import {redirect} from "next/navigation";import {CheckoutForm} from "@/components/checkout-form";import {getCurrentUser} from "@/lib/auth";
+export const dynamic="force-dynamic";
 export default async function Checkout(){const user=await getCurrentUser();if(!user)redirect("/account?next=/checkout");return <main className="wrap page"><small className="eyebrow">SECURE CHECKOUT</small><h1>Complete your order</h1><p>Enter your delivery details. FASTBUY will confirm service availability and calculate delivery before payment.</p><CheckoutForm/><p className="muted">Payments are processed securely by Paystack. FASTBUY does not store your card details.</p><Link href="/cart">← Back to basket</Link></main>}
