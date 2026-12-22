@@ -82,3 +82,18 @@ begin
 end;$$;
 revoke all on function public.receive_stock(uuid,integer,bigint,text) from public,anon,authenticated;
 grant execute on function public.receive_stock(uuid,integer,bigint,text) to service_role;
+
+-- Aggregate views keep dashboard totals correct even when the movement history grows.
+create or replace view public.inventory_product_summary as
+select p.id as product_id,
+ coalesce(sum(m.quantity) filter(where m.movement_type='stock_in'),0)::bigint as received_quantity,
+ coalesce(sum(m.quantity) filter(where m.movement_type='sale'),0)::bigint as sold_quantity,
+ coalesce(sum(m.quantity*m.unit_price_kobo) filter(where m.movement_type='sale'),0)::bigint as sales_kobo,
+ coalesce(sum(m.quantity*m.unit_cost_kobo) filter(where m.movement_type='sale'),0)::bigint as cost_of_goods_sold_kobo,
+ coalesce(sum(m.quantity*(m.unit_price_kobo-m.unit_cost_kobo)) filter(where m.movement_type='sale'),0)::bigint as gross_profit_kobo
+from public.products p left join public.inventory_movements m on m.product_id=p.id
+group by p.id;
+revoke all on public.inventory_product_summary from public,anon,authenticated;
+grant select on public.inventory_product_summary to service_role;
+revoke all on function public.snapshot_order_item_cost() from public,anon,authenticated;
+revoke all on function public.record_paid_order_inventory() from public,anon,authenticated;
